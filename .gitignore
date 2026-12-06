@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build & working directories (never commit game assets or regenerated files)
+work/
+out/
+release/
+
+# Game dumps & archives
+*.wua
+*.wud
+*.wux
+*.pack
+*.szs
+*.bffnt
+*.msbt
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
