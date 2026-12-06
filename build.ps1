@@ -1,4 +1,4 @@
-#requires -version 5
+﻿#requires -version 5
 <#
 Rebuilds the Simplified Chinese (zh-CN) language pack for
 The Legend of Zelda: The Wind Waker HD (USA, 0005000010143500).
@@ -16,6 +16,7 @@ Prerequisites:
 param(
     [string]$Upstream = "work\pack102\release",
     [string]$Ttf = "C:\Windows\Fonts\NotoSansSC-VF.ttf",
+    [string]$MenuTtf = "C:\Windows\Fonts\华康POP3体W12 & 华康POP3体W12(P).ttc",
     [string]$Version = "v1.1.0"
 )
 
@@ -57,28 +58,26 @@ if ($LASTEXITCODE -ne 0) { throw "blocking QA checks failed" }
 & $py tools\validate_msbt.py work\tree_final
 if ($LASTEXITCODE -ne 0) { throw "MSBT structural validation failed" }
 
-Step 4 "build enlarged (~1.2x, size=43) NotoSansSC-VF (weight 500) fonts and verify glyphs"
+Step 4 "build enlarged (~1.1x, size=40) NotoSansSC-VF dialogue font and preserve artistic menu fonts"
 & $py tools\menu_chars.py "$origFonts\CKingMain_bffnt.szs\CKingMain.bffnt" work\tree_v102 work\tree_final out\menu_chars.txt
 if ($LASTEXITCODE -ne 0) { throw "menu_chars failed" }
 & $py tools\build_font.py "$origFonts\CKingMsg_bffnt.szs\CKingMsg.bffnt" work\out_font\CKingMsg_appended.bffnt --text-root work\tree_final --ttf $Ttf --variation 500 --report out\font_build_msg.json
 if ($LASTEXITCODE -ne 0) { throw "CKingMsg append failed" }
-& $py tools\redraw_han_font.py work\out_font\CKingMsg_appended.bffnt work\out_font\CKingMsg.bffnt --text-root work\tree_final --ttf $Ttf --variation 500 --size 43 --dx 0 --dy 2 --outline 2 --blur 0.5 --report out\font_redraw_msg.json
+& $py tools\redraw_han_font.py work\out_font\CKingMsg_appended.bffnt work\out_font\CKingMsg.bffnt --text-root work\tree_final --ttf $Ttf --variation 500 --size 40 --dx 0 --dy 2 --outline 2 --blur 0.5 --report out\font_redraw_msg.json
 if ($LASTEXITCODE -ne 0) { throw "CKingMsg redraw failed" }
 Remove-Item work\out_font\CKingMsg_appended.bffnt -Force
+$menuFontTtf = if (Test-Path $MenuTtf) { $MenuTtf } else { $Ttf }
 foreach ($f in "CKingMain", "CKingMainL") {
-    & $py tools\build_font.py "$origFonts\${f}_bffnt.szs\$f.bffnt" "work\out_font\${f}_s1.bffnt" --chars-file out\menu_chars.txt --ttf $Ttf --variation 500 --report "out\font_build_$f.json"
+    & $py tools\build_font.py "$origFonts\${f}_bffnt.szs\$f.bffnt" "work\out_font\${f}_s1.bffnt" --chars-file out\menu_chars.txt --ttf $menuFontTtf --report "out\font_build_$f.json"
     if ($LASTEXITCODE -ne 0) { throw "$f font build failed" }
     & $py tools\menu_chars.py "work\out_font\${f}_s1.bffnt" work\tree_v102 work\tree_final out\menu_chars_topup.txt
     if ((Get-Item out\menu_chars_topup.txt).Length -gt 0) {
-        & $py tools\build_font.py "work\out_font\${f}_s1.bffnt" "work\out_font\${f}_s2.bffnt" --chars-file out\menu_chars_topup.txt --ttf $Ttf --variation 500 --report "out\font_build_${f}_topup.json"
+        & $py tools\build_font.py "work\out_font\${f}_s1.bffnt" "work\out_font\$f.bffnt" --chars-file out\menu_chars_topup.txt --ttf $menuFontTtf --report "out\font_build_${f}_topup.json"
         if ($LASTEXITCODE -ne 0) { throw "$f topup failed" }
     } else {
-        Copy-Item "work\out_font\${f}_s1.bffnt" "work\out_font\${f}_s2.bffnt" -Force
+        Copy-Item "work\out_font\${f}_s1.bffnt" "work\out_font\$f.bffnt" -Force
     }
-    & $py -c "import sys; sys.path.insert(0,'tools'); import bffnt; f=bffnt.parse(open('work/out_font/${f}_s2.bffnt','rb').read()); open('work/out_font/${f}_han.txt','w',encoding='utf-8').write(''.join(chr(c) for c in sorted(f.charmap) if 0x3400<=c<=0x9FFF or 0xF900<=c<=0xFAFF))"
-    & $py tools\redraw_han_font.py "work\out_font\${f}_s2.bffnt" "work\out_font\$f.bffnt" --chars-file "work\out_font\${f}_han.txt" --ttf $Ttf --variation 500 --size 43 --dx 0 --dy 2 --outline 2 --blur 0.5 --report "out\font_redraw_$f.json"
-    if ($LASTEXITCODE -ne 0) { throw "$f redraw failed" }
-    Remove-Item "work\out_font\${f}_s1.bffnt", "work\out_font\${f}_s2.bffnt", "work\out_font\${f}_han.txt" -Force
+    Remove-Item "work\out_font\${f}_s1.bffnt" -Force
 }
 
 Step 5 "repack permanent_2d_UsEnglish.pack and copy v1.0.2 Title_00.szs"
