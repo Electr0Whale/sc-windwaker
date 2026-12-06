@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "id": "twwhd-zh-cn",
+  "name": "Simplified Chinese Localization (简体中文 v1.1.0)",
+  "version": "1.1.0",
+  "game_id": "wwhd-usa",
+  "author": "ZLD-TWW-HD-Chinese-Localization-Project",
+  "description": "Unofficial Simplified Chinese (zh-CN) localization for The Legend of Zelda: The Wind Waker HD (USA). Independent 5,040-entry review, Nintendo official Simplified Chinese terminology, and NotoSansSC-VF HD font.",
+  "kind": "content",
+  "content_dir": "content"
+}

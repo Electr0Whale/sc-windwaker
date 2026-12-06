@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010143500
+name = Simplified Chinese
+path = "The Legend of Zelda: The Wind Waker HD/Mods/Simplified Chinese"
+description = Unofficial Simplified Chinese (zh-CN) localization v1.1.0 for the USA version (full 5,040-message independent review, Nintendo official CN terminology, NotoSansSC-VF weight-500 HD font). Console language must be English.
+version = 7
