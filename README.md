@@ -1,14 +1,16 @@
-# 塞尔达传说 风之杖 HD 简体中文化项目 (zh-CN)
+# 塞尔达传说 风之杖 HD 简体中文化项目 (`sc-windwaker` / zh-CN)
 
-Wii U《The Legend of Zelda: The Wind Waker HD》（美版，Title ID `0005000010143500`）的非官方**简体中文（大陆官中标准）**语言包工程。
+Wii U《The Legend of Zelda: The Wind Waker HD》（美版，Title ID `0005000010143500`）的非官方**简体中文（大陆官中标准）**语言包工程，作为 [wmltogether/ZLD-TWW-HD-Chinese-Localization-Project](https://github.com/wmltogether/ZLD-TWW-HD-Chinese-Localization-Project) 的维护分支（Fork）。
 
-本项目以 [原简中 v1.0.2](https://github.com/wmltogether/ZLD-TWW-HD-Chinese-Localization-Project) 为底稿，构建了完全可复现的四层文本审校、自动化 QA 门禁与 `NotoSansSC-VF` 高清字库重绘流水线，并对全部 **68 份 MSBT、5,040 条文本**完成了对照美版英/法/西原文的独立深度重审与官中级信达雅精修。
+本项目以原简中 `v1.0.2` 为底稿，构建了完全可复现的五层文本审校、自动化 QA 门禁与高清字库流水线，并对全部 **68 份 MSBT、5,040 条文本**完成了对照美版英/法/西原文的独立深度重审、官中级信达雅精修与 4 行对话框分页对齐。
 
 ## v1.1.0 核心改进
 
-- **全量 5,040 条独立精修**：通过 `text/` 下四层可追溯补丁（`pass1_technical.json`、`pass2_terminology.json`、`pass3_semantic_polish.json`、`pass4_consistency.json`）系统修复控制码错漏、动作提示误译、三女神宝珠张冠李戴、选项框损坏、机制与谜题误导、OCR 错别字与生硬翻译腔，并建立角色语域规范。
+- **全量 5,040 条独立精修（五层可追溯补丁）**：通过 `text/` 下五份 JSON 补丁（`pass1_technical.json`、`pass2_terminology.json`、`pass3_semantic_polish.json`、`pass4_consistency.json`、`pass5_pagination.json`）系统修复控制码错漏、动作提示误译、三女神宝珠张冠李戴、选项框损坏、机制与谜题误导、OCR 错别字、生硬翻译腔以及 300 处 4 行对话框页内错位空行，并建立角色语域规范。
 - **大陆任天堂官简中专名统一**：核心标题与道具统一为 **《塞尔达传说 风之杖 HD》 / 「风之杖」**，系列专有名词全面对齐《旷野之息》《王国之泪》《智慧的再现》等官简中标准（详见 [docs/glossary-and-register.md](docs/glossary-and-register.md)）。
-- **高清简体字库重绘**：基于 `NotoSansSC-VF.ttf`（字重 500）统一重绘对话字体 `CKingMsg` 全部汉字并补齐全部新增字形，同步补齐菜单字体 `CKingMain` / `CKingMainL`，零缺字、零空白字格。
+- **1.1 倍高清对话字库 + 保留原版艺术地名字体**：
+  - 对话字体 `CKingMsg`：基于 `NotoSansSC-VF.ttf`（字重 500，`size=40`，约 1.1 倍放大）统一重绘全部 3,938 个汉字并追加 121 个新字形，全文本 **0 缺字**、573 个图标像素原样保留。
+  - 地名与菜单字体 `CKingMain` / `CKingMainL`：100% 保留原版 569 个经典卡通 POP 艺术字形像素不动，仅用风格接近的 `华康POP3体W12` 补齐新增菜单缺字。
 - **三平台一键构建产物**：`build.ps1` 自动输出 Wii U 散装覆写包、Cemu Graphic Pack 与 SwitchWakerHD `.wwhdmod` 内容模块包。
 
 ## 目录结构

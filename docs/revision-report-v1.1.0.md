@@ -15,6 +15,7 @@
 | Pass 2 | `text/pass2_terminology.json` | 429 | 上下文受控的大陆任天堂官简中专名统一（590+ 处替换：海拉鲁、加侬多夫、大师之剑、三角力量、汀空、利特、克洛格、科奇里、卓拉、德库树、大妖精/妖精、特里、钩索、大钥匙、幸福坠饰、莫力布林、波克布林、丘丘/丘丘胶、八爪怪、魄、死亡僵尸、加摩斯等；严格保护 `加农炮`、`Spirit/精灵`、`Grappling Hook/绳钩` 不误伤） |
 | Pass 3 | `text/pass3_semantic_polish.json` | 1,856 | 将全部 5,040 条划分为 9 个工作块逐条对照美版英/法/西原文独立深度纠错与官中级信达雅精修，每块均经 `tools/validate_chunk.py` 零错校验 |
 | Pass 4 | `text/pass4_consistency.json` | 10 | 跨块终审收口：三女神宝珠最后两处雕像提示统一（`Farore=勇气宝珠`、`Nayru=智慧宝珠`）、全篇统一「霍鲁」、开场传说缺句补全 |
+| Pass 5 | `text/pass5_pagination.json` | 300 | 4 行对话框分页边界对齐：消除全部 300 处页内错位空行与页首空行，完整保留标题页格式与选项框结构 |
 
 ## 三、代表性重大修正摘录
 
@@ -42,18 +43,18 @@
 - **MSBT 与 QA 门禁**：
   - `tools/qa_align.py`：**0 blocking hits**（从基线 1,460 处阻断问题降至 0）。
   - `tools/validate_msbt.py`：**68 MSBT files checked, 0 with structural errors**。
-- **高清简体字库（`NotoSansSC-VF.ttf`，字重 500）**：
-  - `CKingMsg.bffnt`：追加 121 个新字形并统一重绘全部 3,938 个汉字（总计 4,511 / 5,520 槽位），全文本 2,623 个唯一字符 **0 缺字**，573 个图标/非汉字字格像素保持完全一致。
-  - `CKingMain.bffnt` / `CKingMainL.bffnt`：追加 83 个菜单字形（含修复 5 个原有空白字格），总计 647 / 920 槽位。
+- **高清简体字库**：
+  - `CKingMsg.bffnt`：使用系统 `NotoSansSC-VF.ttf`（字重 500、**1.1 倍放大 `size=40`**、`dx=0, dy=2, outline=2, blur=0.5`）追加 121 个新字形并统一重绘全部 3,938 个汉字（总计 4,511 / 5,520 槽位），全文本 2,623 个唯一字符 **0 缺字、0 裁切**，573 个图标/非汉字字格像素保持完全一致。
+  - `CKingMain.bffnt` / `CKingMainL.bffnt`：完整保留原版 569 个经典卡通 POP 艺术字形像素不变（保留「普罗罗岛」等地名艺术字风格），仅用风格接近的 `华康POP3体W12` 追加 78 个新增菜单字形（总计 647 / 920 槽位）。
 - **SARC 封包与 `verify_release.py` 校验**：
   - 内部 2,085 个叶子文件完整保留，仅变更 32 份 MSBT 与 3 个字体文件；所有布局文件（`.bflyt`）与 `Title_00.szs` 均保持原样无损。
-  - 最终 `permanent_2d_UsEnglish.pack` 体积为 **14,150,350 字节**（约 13.5 MiB），严格保持大端序 SARC 与 Yaz0 对齐规范，满足 Wii U、Cemu 与 SwitchWakerHD 堆内存要求。
+  - 最终 `permanent_2d_UsEnglish.pack` 体积为 **14,445,262 字节**（约 13.78 MiB），严格保持大端序 SARC 与 Yaz0 对齐规范，满足 Wii U、Cemu 与 SwitchWakerHD 堆内存要求。
 
 ## 五、发布产物清单与 SHA-256 指纹（`out/`）
 
 | 产物文件 | 适用平台 | 大小（字节） | SHA-256 |
 | --- | --- | ---: | --- |
-| `permanent_2d_UsEnglish.pack` | 核心语言包 | 14,150,350 | `03b36647262114cec9c5a8dd39ef9090a8e7e95e09b218ace331d56dea8078a2` |
-| `ZLD-TWW-HD-zhCN-v1.1.0.zip` | Wii U / Loadiine / 解压目录覆写 | 11,714,972 | `54b48820291295f05c5013307cd05272fc48d9113db15f171b819074eb50f1d3` |
-| `TWWHD_zhCN_CemuGraphicPack-v1.1.0.zip` | Cemu 外挂图形包 | 11,715,561 | `354cc1cccf80bf5915898adbef5f31dd51ad277e5bd6105fc3d7bc9719e33576` |
-| `TWWHD_zhCN_SwitchWakerHD-v1.1.0.wwhdmod` | SwitchWakerHD / ZeldaWWHDRecomp 内容模块 | 11,715,389 | `0de7fb03d5727a2fab818000dc6bf338217198c497d77112748ebc7abdf09193` |
+| `permanent_2d_UsEnglish.pack` | 核心语言包 | 14,445,262 | `6c31c778b6a4bdb6c8d8cc8f264b9c8aa7a6a0e1e71301cd74608ef4637b9ebb` |
+| `ZLD-TWW-HD-zhCN-v1.1.0.zip` | Wii U / Loadiine / 解压目录覆写 | 11,983,258 | `487edbccf30b6f1f0a321baefd9d210bc682cd1c2a14b9d5f1ca547051a83b3b` |
+| `TWWHD_zhCN_CemuGraphicPack-v1.1.0.zip` | Cemu 外挂图形包 | 11,983,847 | `da0aa4924a5f1b6e21c64fdbbf1bb3db88ddeb29f101edf742e134d864596571` |
+| `TWWHD_zhCN_SwitchWakerHD-v1.1.0.wwhdmod` | SwitchWakerHD / ZeldaWWHDRecomp 内容模块 | 11,983,675 | `6351b3ea315049e22c4b85ed3e26d432ace01d7daad1268ad97d691dfa5a45ff` |
