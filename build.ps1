@@ -80,10 +80,11 @@ foreach ($f in "CKingMain", "CKingMainL") {
     Remove-Item "work\out_font\${f}_s1.bffnt" -Force
 }
 
-Step 5 "repack permanent_2d_UsEnglish.pack and copy v1.0.2 Title_00.szs"
+Step 5 "repack permanent_2d_UsEnglish.pack and build JP-layout zh-CN Title_00.szs"
 & $py tools\repack.py $srcPack $outPack --msbt-root work\tree_final --font-dir work\out_font
 if ($LASTEXITCODE -ne 0) { throw "repack failed" }
-Copy-Item $srcTitle $outTitle -Force
+& $py tools\title_bflim.py repack --swap-jp-layout $srcTitle assets\title $outTitle
+if ($LASTEXITCODE -ne 0) { throw "title_bflim repack failed" }
 
 Step 6 "verify rebuilt language pack"
 & $py tools\verify_release.py $outPack out\verify_release.txt
