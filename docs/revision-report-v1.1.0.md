@@ -16,6 +16,7 @@
 | Pass 3 | `text/pass3_semantic_polish.json` | 1,856 | 将全部 5,040 条划分为 9 个工作块逐条对照美版英/法/西原文独立深度纠错与官中级信达雅精修，每块均经 `tools/validate_chunk.py` 零错校验 |
 | Pass 4 | `text/pass4_consistency.json` | 10 | 跨块终审收口：三女神宝珠最后两处雕像提示统一（`Farore=勇气宝珠`、`Nayru=智慧宝珠`）、全篇统一「霍鲁」、开场传说缺句补全 |
 | Pass 5 | `text/pass5_pagination.json` | 300 | 4 行对话框分页边界对齐：消除全部 300 处页内错位空行与页首空行，完整保留标题页格式与选项框结构 |
+| Pass 6 | `text/pass6_linewrap.json` | 68 | 避头尾均衡断行：消除孤立标点行、句中 1～2 字断头行及超 20 全角字超宽行，并保持 4 行分页对齐 |
 
 ## 三、代表性重大修正摘录
 
@@ -54,7 +55,7 @@
 
 | 产物文件 | 适用平台 | 大小（字节） | SHA-256 |
 | --- | --- | ---: | --- |
-| `permanent_2d_UsEnglish.pack` | 核心语言包 | 14,445,262 | `6c31c778b6a4bdb6c8d8cc8f264b9c8aa7a6a0e1e71301cd74608ef4637b9ebb` |
-| `ZLD-TWW-HD-zhCN-v1.1.0.zip` | Wii U / Loadiine / 解压目录覆写 | 11,983,258 | `487edbccf30b6f1f0a321baefd9d210bc682cd1c2a14b9d5f1ca547051a83b3b` |
-| `TWWHD_zhCN_CemuGraphicPack-v1.1.0.zip` | Cemu 外挂图形包 | 11,983,847 | `da0aa4924a5f1b6e21c64fdbbf1bb3db88ddeb29f101edf742e134d864596571` |
-| `TWWHD_zhCN_SwitchWakerHD-v1.1.0.wwhdmod` | SwitchWakerHD / ZeldaWWHDRecomp 内容模块 | 11,983,675 | `6351b3ea315049e22c4b85ed3e26d432ace01d7daad1268ad97d691dfa5a45ff` |
+| `permanent_2d_UsEnglish.pack` | 核心语言包 | 14,445,262 | `f581281ffc75653b32cb52cec94b4ba927cb6a3e2b3308df757557f12b344fcc` |
+| `ZLD-TWW-HD-zhCN-v1.1.0.zip` | Wii U / Loadiine / 解压目录覆写 | 11,983,135 | `3ac4163fc732127342331105f9833fbc111b9c0cd28422c911d2cf7ae845f7ad` |
+| `TWWHD_zhCN_CemuGraphicPack-v1.1.0.zip` | Cemu 外挂图形包 | 11,983,731 | `862115298da58de4e12975a8178061cbfcd2af8c7c96907c982df94ca6b82b86` |
+| `TWWHD_zhCN_SwitchWakerHD-v1.1.0.wwhdmod` | SwitchWakerHD / ZeldaWWHDRecomp 内容模块 | 11,983,556 | `9b15e298590573294bd3d5fd2fe01152508dc1b44c09d512f94f54db2b4862f2` |

@@ -43,9 +43,9 @@ if (-not (Test-Path "$origFonts\CKingMsg_bffnt.szs\CKingMsg.bffnt")) {
     if ($LASTEXITCODE -ne 0) { throw "expand_tree failed" }
 }
 
-Step 2 "copy MSBT tree and apply all 5 zh-CN correction passes"
+Step 2 "copy MSBT tree and apply all 6 zh-CN correction passes"
 & $py -c "import os, shutil; shutil.rmtree('work/tree_final', ignore_errors=True); [shutil.copy2(os.path.join(r,f), os.path.join('work/tree_final', os.path.relpath(r,'work/tree_v102'), f)) for r,_,fs in os.walk('work/tree_v102') for f in fs if f.endswith('.msbt') and (os.makedirs(os.path.join('work/tree_final', os.path.relpath(r,'work/tree_v102')), exist_ok=True) or True)]"
-foreach ($pass in "text\pass1_technical.json", "text\pass2_terminology.json", "text\pass3_semantic_polish.json", "text\pass4_consistency.json", "text\pass5_pagination.json") {
+foreach ($pass in "text\pass1_technical.json", "text\pass2_terminology.json", "text\pass3_semantic_polish.json", "text\pass4_consistency.json", "text\pass5_pagination.json", "text\pass6_linewrap.json") {
     & $py tools\apply_overrides.py work\tree_final $pass
     if ($LASTEXITCODE -ne 0) { throw "$pass failed to apply cleanly" }
 }
